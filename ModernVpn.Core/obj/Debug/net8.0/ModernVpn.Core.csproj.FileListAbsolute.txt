@@ -1,0 +1,11 @@
+D:\Code\VPN\ModernVpn.Core\bin\Debug\net8.0\ModernVpn.Core.deps.json
+D:\Code\VPN\ModernVpn.Core\bin\Debug\net8.0\ModernVpn.Core.dll
+D:\Code\VPN\ModernVpn.Core\bin\Debug\net8.0\ModernVpn.Core.pdb
+D:\Code\VPN\ModernVpn.Core\obj\Debug\net8.0\ModernVpn.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Code\VPN\ModernVpn.Core\obj\Debug\net8.0\ModernVpn.Core.AssemblyInfoInputs.cache
+D:\Code\VPN\ModernVpn.Core\obj\Debug\net8.0\ModernVpn.Core.AssemblyInfo.cs
+D:\Code\VPN\ModernVpn.Core\obj\Debug\net8.0\ModernVpn.Core.csproj.CoreCompileInputs.cache
+D:\Code\VPN\ModernVpn.Core\obj\Debug\net8.0\ModernVpn.Core.dll
+D:\Code\VPN\ModernVpn.Core\obj\Debug\net8.0\refint\ModernVpn.Core.dll
+D:\Code\VPN\ModernVpn.Core\obj\Debug\net8.0\ModernVpn.Core.pdb
+D:\Code\VPN\ModernVpn.Core\obj\Debug\net8.0\ref\ModernVpn.Core.dll

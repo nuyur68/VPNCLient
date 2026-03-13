@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0-windows7.0": {
+      "ModernVpn.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/ModernVpn.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/ModernVpn.Core.dll": {}
+        }
+      },
+      "ModernVpn.Infrastructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "ModernVpn.Core": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/ModernVpn.Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/ModernVpn.Infrastructure.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ModernVpn.Core/1.0.0": {
+      "type": "project",
+      "path": "../ModernVpn.Core/ModernVpn.Core.csproj",
+      "msbuildProject": "../ModernVpn.Core/ModernVpn.Core.csproj"
+    },
+    "ModernVpn.Infrastructure/1.0.0": {
+      "type": "project",
+      "path": "../ModernVpn.Infrastructure/ModernVpn.Infrastructure.csproj",
+      "msbuildProject": "../ModernVpn.Infrastructure/ModernVpn.Infrastructure.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net8.0-windows7.0": [
+      "ModernVpn.Core >= 1.0.0",
+      "ModernVpn.Infrastructure >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "d:\\Code\\VPN\\.dotnet\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "d:\\Code\\VPN\\ModernVpn.Desktop\\ModernVpn.Desktop.csproj",
+      "projectName": "ModernVpn.Desktop",
+      "projectPath": "d:\\Code\\VPN\\ModernVpn.Desktop\\ModernVpn.Desktop.csproj",
+      "packagesPath": "d:\\Code\\VPN\\.dotnet\\.nuget\\packages\\",
+      "outputPath": "d:\\Code\\VPN\\ModernVpn.Desktop\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0-windows"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "projectReferences": {
+            "d:\\Code\\VPN\\ModernVpn.Core\\ModernVpn.Core.csproj": {
+              "projectPath": "d:\\Code\\VPN\\ModernVpn.Core\\ModernVpn.Core.csproj"
+            },
+            "d:\\Code\\VPN\\ModernVpn.Infrastructure\\ModernVpn.Infrastructure.csproj": {
+              "projectPath": "d:\\Code\\VPN\\ModernVpn.Infrastructure\\ModernVpn.Infrastructure.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "10.0.100"
+    },
+    "frameworks": {
+      "net8.0-windows7.0": {
+        "targetAlias": "net8.0-windows",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[8.0.24, 8.0.24]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Host.win-x64",
+            "version": "[8.0.24, 8.0.24]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Ref",
+            "version": "[8.0.24, 8.0.24]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[8.0.24, 8.0.24]"
+          }
+        ],
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          },
+          "Microsoft.WindowsDesktop.App.WPF": {
+            "privateAssets": "none"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

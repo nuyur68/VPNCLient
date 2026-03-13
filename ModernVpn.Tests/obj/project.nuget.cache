@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "dgSpecHash": "rxcHy8Jfku4=",
+  "success": false,
+  "projectFilePath": "D:\\Code\\VPN\\ModernVpn.Tests\\ModernVpn.Tests.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "Не удалось загрузить индекс служб для источника https://api.nuget.org/v3/index.json.\r\n  Сделана попытка доступа к сокету методом, запрещенным правами доступа. (api.nuget.org:443)\r\n  Сделана попытка доступа к сокету методом, запрещенным правами доступа.",
+      "projectPath": "D:\\Code\\VPN\\ModernVpn.Tests\\ModernVpn.Tests.csproj",
+      "filePath": "D:\\Code\\VPN\\ModernVpn.Tests\\ModernVpn.Tests.csproj",
+      "targetGraphs": []
+    }
+  ]
+}

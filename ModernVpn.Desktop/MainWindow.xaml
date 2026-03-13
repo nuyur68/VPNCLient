@@ -1,0 +1,440 @@
+<Window x:Class="ModernVpn.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:core="clr-namespace:ModernVpn.Core.Models;assembly=ModernVpn.Core"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Title="Modern VPN Client"
+        Width="1320"
+        Height="860"
+        MinWidth="1100"
+        MinHeight="760"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <LinearGradientBrush x:Key="AppBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0" Color="#0F1E2F" />
+            <GradientStop Offset="0.5" Color="#102C3A" />
+            <GradientStop Offset="1" Color="#19303D" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="PanelBrush" Color="#111F2D" />
+        <SolidColorBrush x:Key="PanelAccentBrush" Color="#0B1926" />
+        <SolidColorBrush x:Key="CardStrokeBrush" Color="#2F4A5C" />
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#E14D2A" />
+        <SolidColorBrush x:Key="SecondaryBrush" Color="#1FC7C1" />
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F8FBFF" />
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#B7C8D8" />
+
+        <ObjectDataProvider x:Key="DomainMatchTypes" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:DomainMatchType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <ObjectDataProvider x:Key="RouteActions" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:RouteAction" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <ObjectDataProvider x:Key="AppMatchTypes" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:AppMatchType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <ObjectDataProvider x:Key="DnsPaths" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:DnsResolutionPath" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <ObjectDataProvider x:Key="BackendTypes" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:TunnelBackendType" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="FontFamily" Value="Bahnschrift" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,4,0,8" />
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="Background" Value="#0D1822" />
+            <Setter Property="BorderBrush" Value="#39566B" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="FontFamily" Value="Bahnschrift" />
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="FontFamily" Value="Bahnschrift" />
+            <Setter Property="Margin" Value="0,4,0,6" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="FontFamily" Value="Bahnschrift" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="Background" Value="#274357" />
+            <Setter Property="BorderBrush" Value="#3C5F75" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,4,0,8" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Background" Value="#0D1822" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="#39566B" />
+            <Setter Property="FontFamily" Value="Bahnschrift" />
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#0E1A25" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="#334B5C" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="RowBackground" Value="#0E1A25" />
+            <Setter Property="AlternatingRowBackground" Value="#122333" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#2D4556" />
+            <Setter Property="VerticalGridLinesBrush" Value="#2D4556" />
+            <Setter Property="FontFamily" Value="Bahnschrift" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource AppBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Margin="20,16,20,12"
+                Padding="18"
+                CornerRadius="14"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource CardStrokeBrush}"
+                BorderThickness="1.2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.2*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1.3*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                    <TextBlock FontSize="28" FontWeight="SemiBold" Text="Modern VPN Proxy" />
+                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource TextMutedBrush}" Text="VLESS + split tunneling + DNS routing + app targeting" />
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Content="Load" Command="{Binding LoadCommand}" />
+                        <Button Content="Save" Command="{Binding SaveCommand}" />
+                        <Button Content="Apply RU preset" Command="{Binding ApplyRuPresetCommand}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="14,0,14,0">
+                    <TextBlock Text="Active VLESS profile" />
+                    <ComboBox ItemsSource="{Binding Profiles}"
+                              SelectedItem="{Binding SelectedProfile}"
+                              DisplayMemberPath="Name" />
+                    <TextBlock Text="System proxy endpoint" />
+                    <TextBox Text="{Binding LocalSystemProxyEndpoint, UpdateSourceTrigger=PropertyChanged}" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Start tunnel" Background="{StaticResource PrimaryBrush}" Command="{Binding StartCommand}" />
+                        <Button Content="Stop" Background="#46555F" Command="{Binding StopCommand}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Grid.Column="2"
+                        Padding="14"
+                        CornerRadius="12"
+                        Background="{StaticResource PanelAccentBrush}"
+                        BorderBrush="{StaticResource CardStrokeBrush}"
+                        BorderThickness="1">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse Width="12" Height="12" Margin="0,0,8,0">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="#77899A" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsVpnRunning}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource SecondaryBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding IsVpnRunning, StringFormat=VPN running: {0}}" />
+                        </StackPanel>
+                        <TextBlock Margin="0,10,0,0" Foreground="{StaticResource TextMutedBrush}" Text="Status" />
+                        <TextBlock TextWrapping="Wrap" Text="{Binding StatusText}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20,0,20,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.4*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <TabControl Grid.Column="0" Background="#0E1A25" BorderBrush="#38566A">
+                <TabItem Header="Domain Routing">
+                    <Grid Margin="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Add domain rule" Command="{Binding AddDomainRuleCommand}" />
+                            <Button Content="Delete selected" Command="{Binding RemoveDomainRuleCommand}" />
+                        </StackPanel>
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding DomainRules}"
+                                  SelectedItem="{Binding SelectedDomainRule}"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Pattern" Binding="{Binding Pattern, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                                <DataGridComboBoxColumn Header="Match"
+                                                        ItemsSource="{Binding Source={StaticResource DomainMatchTypes}}"
+                                                        SelectedItemBinding="{Binding MatchType, UpdateSourceTrigger=PropertyChanged}"
+                                                        Width="140" />
+                                <DataGridComboBoxColumn Header="Action"
+                                                        ItemsSource="{Binding Source={StaticResource RouteActions}}"
+                                                        SelectedItemBinding="{Binding Action, UpdateSourceTrigger=PropertyChanged}"
+                                                        Width="130" />
+                                <DataGridTextColumn Header="Priority" Binding="{Binding Priority, UpdateSourceTrigger=PropertyChanged}" Width="90" />
+                                <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" Width="70" />
+                                <DataGridTextColumn Header="Note" Binding="{Binding Note, UpdateSourceTrigger=PropertyChanged}" Width="220" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Application Routing">
+                    <Grid Margin="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Add app rule" Command="{Binding AddApplicationRuleCommand}" />
+                            <Button Content="Delete selected" Command="{Binding RemoveApplicationRuleCommand}" />
+                        </StackPanel>
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding ApplicationRules}"
+                                  SelectedItem="{Binding SelectedApplicationRule}"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Process/Path" Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                                <DataGridComboBoxColumn Header="Match"
+                                                        ItemsSource="{Binding Source={StaticResource AppMatchTypes}}"
+                                                        SelectedItemBinding="{Binding MatchType, UpdateSourceTrigger=PropertyChanged}"
+                                                        Width="160" />
+                                <DataGridComboBoxColumn Header="Action"
+                                                        ItemsSource="{Binding Source={StaticResource RouteActions}}"
+                                                        SelectedItemBinding="{Binding Action, UpdateSourceTrigger=PropertyChanged}"
+                                                        Width="130" />
+                                <DataGridTextColumn Header="Priority" Binding="{Binding Priority, UpdateSourceTrigger=PropertyChanged}" Width="90" />
+                                <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" Width="70" />
+                                <DataGridTextColumn Header="Note" Binding="{Binding Note, UpdateSourceTrigger=PropertyChanged}" Width="220" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="DNS Routing">
+                    <Grid Margin="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel Width="260" Margin="0,0,16,0">
+                                <TextBlock Text="Direct resolver" />
+                                <TextBox Text="{Binding DirectResolver, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel Width="260" Margin="0,0,16,0">
+                                <TextBlock Text="Tunnel resolver" />
+                                <TextBox Text="{Binding TunnelResolver, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel Width="300">
+                                <TextBlock Text="DoH template" />
+                                <TextBox Text="{Binding DohTemplate, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <CheckBox Grid.Row="1" Margin="0,4,0,6" IsChecked="{Binding UseDohForTunnel}" Content="Use DoH for tunnel DNS" />
+
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Add DNS rule" Command="{Binding AddDnsRuleCommand}" />
+                            <Button Content="Delete selected" Command="{Binding RemoveDnsRuleCommand}" />
+                        </StackPanel>
+
+                        <DataGrid Grid.Row="3"
+                                  ItemsSource="{Binding DnsRules}"
+                                  SelectedItem="{Binding SelectedDnsRule}"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Pattern" Binding="{Binding Pattern, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                                <DataGridComboBoxColumn Header="Match"
+                                                        ItemsSource="{Binding Source={StaticResource DomainMatchTypes}}"
+                                                        SelectedItemBinding="{Binding MatchType, UpdateSourceTrigger=PropertyChanged}"
+                                                        Width="140" />
+                                <DataGridComboBoxColumn Header="DNS path"
+                                                        ItemsSource="{Binding Source={StaticResource DnsPaths}}"
+                                                        SelectedItemBinding="{Binding ResolutionPath, UpdateSourceTrigger=PropertyChanged}"
+                                                        Width="170" />
+                                <DataGridTextColumn Header="Priority" Binding="{Binding Priority, UpdateSourceTrigger=PropertyChanged}" Width="90" />
+                                <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" Width="70" />
+                                <DataGridTextColumn Header="Note" Binding="{Binding Note, UpdateSourceTrigger=PropertyChanged}" Width="220" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="VLESS Profiles">
+                    <Grid Margin="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.1*" />
+                            <ColumnDefinition Width="1.6*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Padding="10" Margin="0,0,10,0" CornerRadius="10" Background="#0C1722" BorderBrush="#334C60" BorderThickness="1">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Button Content="Add profile" Command="{Binding AddProfileCommand}" />
+                                    <Button Content="Delete selected" Command="{Binding RemoveProfileCommand}" />
+                                </StackPanel>
+                                <ListBox Grid.Row="1"
+                                         ItemsSource="{Binding Profiles}"
+                                         SelectedItem="{Binding SelectedProfile}"
+                                         DisplayMemberPath="Name"
+                                         Background="#0D1923"
+                                         BorderBrush="#344F62"
+                                         Foreground="{StaticResource TextPrimaryBrush}" />
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="1" Padding="12" CornerRadius="10" Background="#0C1722" BorderBrush="#334C60" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="1*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                    <TextBlock Text="Name" />
+                                    <TextBox Text="{Binding SelectedProfile.Name, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="Address" />
+                                    <TextBox Text="{Binding SelectedProfile.Address, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="Port" />
+                                    <TextBox Text="{Binding SelectedProfile.Port, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="UUID" />
+                                    <TextBox Text="{Binding SelectedProfile.Uuid, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="Encryption" />
+                                    <TextBox Text="{Binding SelectedProfile.Encryption, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="Flow" />
+                                    <TextBox Text="{Binding SelectedProfile.Flow, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Transport" />
+                                    <TextBox Text="{Binding SelectedProfile.Transport, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="Security" />
+                                    <TextBox Text="{Binding SelectedProfile.Security, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="SNI" />
+                                    <TextBox Text="{Binding SelectedProfile.Sni, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="Public Key (Reality)" />
+                                    <TextBox Text="{Binding SelectedProfile.PublicKey, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="Short ID" />
+                                    <TextBox Text="{Binding SelectedProfile.ShortId, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="Path / Host" />
+                                    <TextBox Text="{Binding SelectedProfile.Path, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBox Text="{Binding SelectedProfile.Host, UpdateSourceTrigger=PropertyChanged}" />
+                                    <CheckBox Content="Allow insecure TLS" IsChecked="{Binding SelectedProfile.AllowInsecure}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                <Border Padding="12" Margin="0,0,0,12" CornerRadius="10" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource CardStrokeBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock FontSize="17" FontWeight="SemiBold" Text="Global behavior" />
+                        <CheckBox IsChecked="{Binding EnableSystemProxyMode}" Content="Enable system proxy mode" />
+                        <CheckBox IsChecked="{Binding EnableTransparentProxyForApps}" Content="Enable transparent app proxy (stub integration)" />
+                        <CheckBox IsChecked="{Binding PreferDirectForRussianDomains}" Content="Prefer direct route for Russian domains" />
+                        <TextBlock Margin="0,4,0,0" Text="Core backend" />
+                        <ComboBox ItemsSource="{Binding Source={StaticResource BackendTypes}}"
+                                  SelectedItem="{Binding BackendType}" />
+                        <CheckBox IsChecked="{Binding StartCoreProcess}" Content="Start backend process (xray/sing-box) on VPN start" />
+                        <TextBlock Text="Core binary path" />
+                        <TextBox Text="{Binding CoreBinaryPath, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="Core working directory (optional)" />
+                        <TextBox Text="{Binding CoreWorkingDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="SOCKS / HTTP local ports" />
+                        <Grid Margin="0,4,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="{Binding LocalSocksPort, UpdateSourceTrigger=PropertyChanged}" Margin="0" />
+                            <TextBox Grid.Column="2" Text="{Binding LocalHttpPort, UpdateSourceTrigger=PropertyChanged}" Margin="0" />
+                        </Grid>
+                        <TextBlock Text="Extra core args (optional)" />
+                        <TextBox Text="{Binding CoreExtraArguments, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Margin="0,4,0,0" Text="Default action" />
+                        <ComboBox ItemsSource="{Binding Source={StaticResource RouteActions}}"
+                                  SelectedItem="{Binding DefaultAction}" />
+                        <TextBlock Text="Default DNS path" />
+                        <ComboBox ItemsSource="{Binding Source={StaticResource DnsPaths}}"
+                                  SelectedItem="{Binding DefaultDnsPath}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Padding="12" Margin="0,0,0,12" CornerRadius="10" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource CardStrokeBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock FontSize="17" FontWeight="SemiBold" Text="Route tester" />
+                        <TextBlock Margin="0,8,0,0" Text="Destination host" />
+                        <TextBox Text="{Binding TestHost, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="Process name (optional)" />
+                        <TextBox Text="{Binding TestProcessName, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="Executable path (optional)" />
+                        <TextBox Text="{Binding TestExecutablePath, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Content="Evaluate route" Command="{Binding EvaluateRouteCommand}" />
+                        <Border Margin="0,6,0,0" Padding="8" Background="#0A131C" BorderBrush="#2C4252" BorderThickness="1" CornerRadius="8">
+                            <TextBlock TextWrapping="Wrap" Text="{Binding DecisionPreview}" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Padding="12" CornerRadius="10" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource CardStrokeBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock FontSize="17" FontWeight="SemiBold" Text="Implementation notes" />
+                        <TextBlock Margin="0,8,0,0" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"
+                                   Text="You define only rules in UI. Runtime JSON for Xray/Sing-box is generated automatically at start. Transparent interception for apps without proxy settings remains an integration point for WinDivert/WFP." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

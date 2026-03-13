@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "ModernVpn.Core/1.0.0": {
+        "runtime": {
+          "ModernVpn.Core.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ModernVpn.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
